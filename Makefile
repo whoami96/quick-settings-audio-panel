@@ -14,7 +14,7 @@ TARGET=$(OUTPUT_DIR)/$(NAME)@$(DOMAIN).shell-extension.zip
 all: pack
 
 node_modules: package.json
-	npm install
+	npm install --ignore-scripts
 	# npm install doesn't seems to necessarily update the date on the folder
 	touch node_modules
 
@@ -22,7 +22,7 @@ resources/po/example.pot: $(JS_FILES)
 	xgettext --no-git --from-code=UTF-8 --output=resources/po/example.pot $(OUTPUT_DIR)/*.js
 
 $(JS_FILES) &: node_modules $(TS_FILES) $(LIBPANEL_FILES)
-	npm update libpanel
+	npm update libpanel --ignore-scripts
 	-npm run build
 	touch $(OUTPUT_DIR)/libs
 
